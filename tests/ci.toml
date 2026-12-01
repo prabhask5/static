@@ -1,0 +1,18 @@
+# CI stages for the shared pipeline (github.com/prabhask5/standards, README "tests/ci.toml").
+version = 1
+
+[quick]
+run = ["node --check eleventy.config.js", "npm run build --silent"]
+
+[[stage]]
+name = "site"
+setup = ["node"]
+before = ["npm ci"]
+run = ["npm run build", "npm test"]
+covers = ["tests/*.test.mjs"]
+
+[[stage]]
+name = "image"
+setup = ["buildx"]
+run = "tests/image.test.sh"
+covers = ["tests/image.test.sh"]
