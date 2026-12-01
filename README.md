@@ -1,6 +1,6 @@
 # static.prabhas.io
 
-Markdown pages, served at the same path as the file:
+A tiny site of Markdown pages (privacy policies and the like) at [static.prabhas.io](https://static.prabhas.io). Every `.md` file is served as a page at the same path:
 
 | File | URL |
 |------|-----|
@@ -8,7 +8,7 @@ Markdown pages, served at the same path as the file:
 
 ## Add a page
 
-Drop a `.md` file anywhere in the repo and push. Dokploy rebuilds and serves it. The page title comes from the first `# Heading`. To override it, or to add a meta description, put front matter at the top:
+Add a `.md` file anywhere in the repository (except `docs/`, `tests/` and `dev/`, which are the repository's own) and merge it. Dokploy rebuilds and serves it. The page title comes from the first `# Heading`. To override it, or to add a meta description, put front matter at the top:
 
 ```markdown
 ---
@@ -27,13 +27,6 @@ description: Shown in search results and link previews
 - `_includes/base.njk`: the HTML shell every page renders into.
 - `assets/icon.svg`: the favicon (`apple-touch-icon.png` and `icon-512.png` are PNG copies; `icon-512.png` is also the Dokploy app icon).
 - To give one page its own look, create `_includes/other.njk` and set `layout: other.njk` in that page's front matter.
-
-## Run locally
-
-```sh
-npm install
-npm run dev        # http://localhost:8080/policy/stellar-focus.html
-```
 
 ## How it works
 
@@ -57,3 +50,11 @@ keyword: ok
 3. Domains → add `static.prabhas.io`, container port **80**.
 4. Description → the `health:` / `keyword:` lines above.
 5. Deploy. Auto Deploy rebuilds on every push to `main`.
+
+## Development
+
+See [docs/development.md](docs/development.md).
+
+## License
+
+[MIT](LICENSE)

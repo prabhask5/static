@@ -2,14 +2,14 @@
 //   policy/stellar-focus.md  ->  static.prabhas.io/policy/stellar-focus
 
 // "/policy/stellar-focus.html" -> "/policy/stellar-focus", "/index.html" -> "/"
-const cleanUrl = (url) => String(url).replace(/(index)?\.html$/, "");
+export const cleanUrl = (url) => String(url).replace(/(index)?\.html$/, "");
 
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 // Nested <ul> of every page, in file-tree order: folders first, then files, each A→Z.
 // Leaves out the home page, the 404 page, and any page with `toc: false`.
-function pageTree(pages) {
+export function pageTree(pages) {
   const root = { dirs: new Map(), files: [] };
   for (const p of pages) {
     if (!p.url || ["/index", "/404"].includes(p.filePathStem) || p.data.toc === false) continue;
@@ -44,8 +44,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("pageTree", pageTree);
 
   // Repo files that are not pages.
-  eleventyConfig.ignores.add("README.md");
-  eleventyConfig.ignores.add("node_modules/**");
+  for (const path of ["README.md", "CLAUDE.md", "docs/**", "tests/**", "dev/**", "node_modules/**"]) {
+    eleventyConfig.ignores.add(path);
+  }
 
   // Theme assets are copied as-is.
   eleventyConfig.addPassthroughCopy("assets");
