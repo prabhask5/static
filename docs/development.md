@@ -44,4 +44,4 @@ Before every push, `.githooks/pre-push` runs the quick checks from `tests/ci.tom
 
 ## CI and deploys
 
-Pull requests run the shared pipeline from [prabhask5/.github](https://github.com/prabhask5/.github): `site` (build and tests) and `image` (the container over HTTP). `ci / required` must pass before merging. A merge to `main` deploys through Dokploy.
+Pull requests run the shared pipeline from [prabhask5/standards](https://github.com/prabhask5/standards): `site` (build and tests) and `image` (the container over HTTP). `ci / required` must pass before merging. A merge to `main` deploys through Dokploy.
