@@ -1,6 +1,6 @@
 # static.prabhas.io
 
-Markdown pages built by Eleventy and served by Caddy from one container. `README.md` covers adding pages, the theme and deploying; `docs/development.md` covers the commands. This file holds the rules.
+Markdown pages built by Eleventy and served by Caddy from one container. `README.md` covers adding pages, the theme and deploying; [`ARCHITECTURE.md`](ARCHITECTURE.md) explains every part in depth; `docs/development.md` covers the commands. This file holds the rules.
 
 ## Layout
 
@@ -17,7 +17,7 @@ Markdown pages built by Eleventy and served by Caddy from one container. `README
 ## Rules
 
 - **URLs are permanent.** Pages are linked from extension stores and app listings (the privacy policy). Never move or rename a published page; if you must, add a redirect to the `Caddyfile` and a check to `tests/image.test.sh`.
-- **Only pages are published.** A Markdown file that is about the repository (`README.md`, `CLAUDE.md`, `docs/**`) goes in `eleventy.config.js`'s ignore list. `tests/site.test.mjs` fails if one is published.
+- **Only pages are published.** A Markdown file that is about the repository (`README.md`, `CLAUDE.md`, `ARCHITECTURE.md`, `docs/**`) goes in `eleventy.config.js`'s ignore list. `tests/site.test.mjs` fails if one is published.
 - `markdownTemplateEngine: false`: pages are plain Markdown. A `{{` in a policy must never be evaluated.
 - `/health` is what Docker's `HEALTHCHECK` and the uptime monitor call: keep it `200 ok`, uncached.
 - The table of contents order (folders first, then files, natural order) is tested; change the test with it.

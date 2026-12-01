@@ -53,7 +53,7 @@ keyword: ok
 
 ## Development
 
-See [docs/development.md](docs/development.md).
+How it works, in depth: [ARCHITECTURE.md](ARCHITECTURE.md). Setting up and running it: [docs/development.md](docs/development.md).
 
 ## License
 

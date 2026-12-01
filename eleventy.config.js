@@ -44,7 +44,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("pageTree", pageTree);
 
   // Repo files that are not pages.
-  for (const path of ["README.md", "CLAUDE.md", "docs/**", "tests/**", "dev/**", "node_modules/**"]) {
+  for (const path of ["README.md", "CLAUDE.md", "ARCHITECTURE.md", "docs/**", "tests/**", "dev/**", "node_modules/**"]) {
     eleventyConfig.ignores.add(path);
   }
 

@@ -46,7 +46,7 @@ describe("a build", () => {
     // Build a copy with an extra page, so the test sees what a push would publish.
     const dir = mkdtempSync(join(tmpdir(), "static-"));
     for (const f of ["eleventy.config.js", "_data", "_includes", "assets", "index.md", "404.md", "policy",
-      "README.md", "CLAUDE.md", "docs", "tests", "package.json", "node_modules"]) {
+      "README.md", "CLAUDE.md", "ARCHITECTURE.md", "docs", "tests", "package.json", "node_modules"]) {
       if (existsSync(f)) cpSync(f, join(dir, f), { recursive: true });
     }
     mkdirSync(join(dir, "notes"));
@@ -74,7 +74,7 @@ describe("a build", () => {
   });
 
   it("never publishes the repository's own documents", () => {
-    for (const path of ["README.html", "CLAUDE.html", "docs/development.html", "tests"]) {
+    for (const path of ["README.html", "CLAUDE.html", "ARCHITECTURE.html", "docs/development.html", "tests"]) {
       assert.equal(existsSync(join(out, path)), false, `${path} should not be published`);
     }
   });
