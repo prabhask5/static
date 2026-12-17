@@ -24,7 +24,7 @@ Markdown pages built by Eleventy and served by Caddy from one container. `README
 
 ## Deploying
 
-A Dokploy Application builds the `Dockerfile` on every push to `main` (Auto Deploy). Traefik terminates TLS in front of Caddy's plain HTTP on port 80. dokploy-bridge reports each deploy to GitHub's Deployments and creates the uptime monitor from the `health:` line in the app's description.
+`docker-compose.yml` is the deployment: it builds the `Dockerfile` and publishes Caddy's plain HTTP (port 80 in the container, 8080 on the host). A reverse proxy terminates TLS in front of it. Keep the compose file host-neutral: nothing in this repository names the tool that runs it.
 
 ## Outside programs
 

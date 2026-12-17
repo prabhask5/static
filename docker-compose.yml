@@ -1,0 +1,9 @@
+# Serves the site on http://localhost:8080. This file is the whole deployment: on a server, put a
+# reverse proxy with HTTPS in front of the published port (PORT=127.0.0.1:8080 keeps it local).
+services:
+  static:
+    build: .
+    image: static-site:latest
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:80"

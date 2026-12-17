@@ -8,7 +8,7 @@ A tiny site of Markdown pages (privacy policies and the like) at [static.prabhas
 
 ## Add a page
 
-Add a `.md` file anywhere in the repository (except `docs/`, `tests/` and `dev/`, which are the repository's own) and merge it. Dokploy rebuilds and serves it. The page title comes from the first `# Heading`. To override it, or to add a meta description, put front matter at the top:
+Add a `.md` file anywhere in the repository (except `docs/`, `tests/` and `dev/`, which are the repository's own) and merge it. The next deploy rebuilds and serves it. The page title comes from the first `# Heading`. To override it, or to add a meta description, put front matter at the top:
 
 ```markdown
 ---
@@ -25,31 +25,29 @@ description: Shown in search results and link previews
 
 - `assets/style.css`: all styling. Change the variables at the top to restyle every page (light and dark).
 - `_includes/base.njk`: the HTML shell every page renders into.
-- `assets/icon.svg`: the favicon (`apple-touch-icon.png` and `icon-512.png` are PNG copies; `icon-512.png` is also the Dokploy app icon).
+- `assets/icon.svg`: the favicon (`apple-touch-icon.png` and `icon-512.png` are PNG copies; `icon-512.png` is the large app icon).
 - To give one page its own look, create `_includes/other.njk` and set `layout: other.njk` in that page's front matter.
 
 ## How it works
 
-`Dockerfile` builds the site with [Eleventy](https://www.11ty.dev) and copies the HTML into a `caddy:2-alpine` image. `Caddyfile` serves `/policy/stellar-focus` from `policy/stellar-focus.html`, redirects `.html` URLs to the clean path, and serves `404.md` for missing pages. Caddy listens on plain HTTP port 80. TLS is handled in front of it by Traefik (Dokploy) and Cloudflare.
+`Dockerfile` builds the site with [Eleventy](https://www.11ty.dev) and copies the HTML into a `caddy:2-alpine` image. `Caddyfile` serves `/policy/stellar-focus` from `policy/stellar-focus.html`, redirects `.html` URLs to the clean path, and serves `404.md` for missing pages. Caddy listens on plain HTTP port 80. TLS is handled in front of it by the reverse proxy (and Cloudflare).
 
 ## Health check
 
-`GET /health` returns `200 ok` with `Cache-Control: no-store`. The image's `HEALTHCHECK` calls it every 30 s, so Docker Swarm (Dokploy) restarts the container if Caddy stops answering.
+`GET /health` returns `200 ok` with `Cache-Control: no-store`. The image's `HEALTHCHECK` calls it every 30 s, and Docker marks the container unhealthy if Caddy stops answering three times in a row.
 
-The Uptime Kuma monitor is created by [dokploy-bridge](https://github.com/prabhask5/dokploy-bridge). Point the bridge at the health endpoint in the Dokploy app's description (otherwise it checks the home page):
+Point an uptime monitor at `https://static.prabhas.io/health` and have it look for the word `ok`.
 
+## Deploy
+
+`docker-compose.yml` is the whole deployment:
+
+```bash
+git clone https://github.com/prabhask5/static.git && cd static
+PORT=127.0.0.1:8080 docker compose up -d --build
 ```
-health: /health
-keyword: ok
-```
 
-## Deploy (Dokploy)
-
-1. Create Application → Provider: GitHub → this repo, branch `main`.
-2. Build Type: **Dockerfile**, Docker File: `Dockerfile`.
-3. Domains → add `static.prabhas.io`, container port **80**.
-4. Description → the `health:` / `keyword:` lines above.
-5. Deploy. Auto Deploy rebuilds on every push to `main`.
+Then route `static.prabhas.io` to port 8080 through a reverse proxy that terminates TLS. To deploy a merge to `main`, run `git pull && docker compose up -d --build` again, or let a tool that deploys compose files from a repository do it on every push.
 
 ## Development
 
