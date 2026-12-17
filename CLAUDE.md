@@ -24,7 +24,7 @@ Markdown pages built by Eleventy and served by Caddy from one container. `README
 
 ## Deploying
 
-`docker-compose.yml` is the deployment: it builds the `Dockerfile` and publishes Caddy's plain HTTP (port 80 in the container, 8080 on the host). A reverse proxy terminates TLS in front of it. Keep the compose file host-neutral: nothing in this repository names the tool that runs it.
+Any container host builds the `Dockerfile` (Caddy's plain HTTP on port 80) or runs `docker-compose.yml` (published on 8080), on every push to `main`. A reverse proxy terminates TLS in front of it. Keep the repository host-neutral: nothing in it names the tool that deploys it.
 
 ## Outside programs
 

@@ -1,5 +1,6 @@
-# Serves the site on http://localhost:8080. This file is the whole deployment: on a server, put a
-# reverse proxy with HTTPS in front of the published port (PORT=127.0.0.1:8080 keeps it local).
+# Serves the site on http://localhost:8080, for any host that takes a compose file (hosts that
+# build the Dockerfile need only port 80). On a server, put a reverse proxy with HTTPS in front of
+# the published port (PORT=127.0.0.1:8080 keeps it local).
 services:
   static:
     build: .

@@ -40,14 +40,14 @@ Point an uptime monitor at `https://static.prabhas.io/health` and have it look f
 
 ## Deploy
 
-`docker-compose.yml` is the whole deployment:
+Any container host works. On a platform that builds from a repository, point it at this one, branch `main`, with either the **Dockerfile** build (container port **80**) or `docker-compose.yml`; attach `static.prabhas.io` and turn on automatic deploys on push. On a plain server:
 
 ```bash
 git clone https://github.com/prabhask5/static.git && cd static
 PORT=127.0.0.1:8080 docker compose up -d --build
 ```
 
-Then route `static.prabhas.io` to port 8080 through a reverse proxy that terminates TLS. To deploy a merge to `main`, run `git pull && docker compose up -d --build` again, or let a tool that deploys compose files from a repository do it on every push.
+and route `static.prabhas.io` to port 8080 through a reverse proxy that terminates TLS.
 
 ## Development
 

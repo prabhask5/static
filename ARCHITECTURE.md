@@ -21,7 +21,7 @@ A site of plain Markdown pages, such as privacy policies that app stores link to
            eleventy.config.js                               Caddyfile
 ```
 
-**Tech stack:** Eleventy 3.1.8 (static site generator, Node 22) for the build; Caddy 2 for serving; Docker multi-stage image; deployed with `docker-compose.yml` behind a reverse proxy.
+**Tech stack:** Eleventy 3.1.8 (static site generator, Node 22) for the build; Caddy 2 for serving; Docker multi-stage image (or `docker-compose.yml`), deployed by any container host behind a reverse proxy.
 
 The running container holds only HTML, CSS, icons and Caddy. There's no Node at run time.
 
@@ -77,7 +77,7 @@ The `Caddyfile` is the whole server:
   2. `caddy:2-alpine` gets the `Caddyfile` and `_site/`.
 
   A `HEALTHCHECK` runs `wget /health` every 30 s, and Docker marks the container unhealthy after 3 failures. `.dockerignore` leaves out `node_modules`, the build output, tests and docs.
-- **Deploy:** `docker-compose.yml` builds the `Dockerfile` and publishes port 80 as 8080 (`PORT` changes it), and a reverse proxy routes `static.prabhas.io` to it with TLS. A deploy is `docker compose up -d --build` after a merge to `main`, which only changes through pull requests that pass `ci / required`. An uptime monitor watches `/health` for `ok`.
+- **Deploy:** the host builds the `Dockerfile` (or runs `docker-compose.yml`, which publishes port 80 as 8080) on every push to `main`, and a reverse proxy routes `static.prabhas.io` to it with TLS. `main` only changes through pull requests that pass `ci / required`. An uptime monitor watches `/health` for `ok`.
 
 ## Testing and CI
 
