@@ -12,6 +12,6 @@ COPY Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /src/_site /srv
 EXPOSE 80
 
-# Swarm (Dokploy) restarts the container if this fails 3 times in a row.
+# Docker marks the container unhealthy if this fails 3 times in a row.
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD wget -q -O /dev/null http://127.0.0.1/health || exit 1

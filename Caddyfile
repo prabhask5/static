@@ -1,4 +1,4 @@
-# Plain HTTP on :80. Dokploy's Traefik terminates TLS for static.prabhas.io.
+# Plain HTTP on :80. The reverse proxy in front terminates TLS for static.prabhas.io.
 {
 	admin off
 }

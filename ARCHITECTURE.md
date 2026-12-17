@@ -17,11 +17,11 @@ A site of plain Markdown pages, such as privacy policies that app stores link to
 
 ```
             build time (docker build)                            run time
-  *.md ──▶ Eleventy 3 (node:22) ──▶ _site/*.html ──COPY──▶ caddy:2-alpine :80 ──▶ Traefik (TLS) ──▶ visitor
+  *.md ──▶ Eleventy 3 (node:22) ──▶ _site/*.html ──COPY──▶ caddy:2-alpine :80 ──▶ reverse proxy (TLS) ──▶ visitor
            eleventy.config.js                               Caddyfile
 ```
 
-**Tech stack:** Eleventy 3.1.8 (static site generator, Node 22) for the build; Caddy 2 for serving; Docker multi-stage image; deployed by Dokploy behind Traefik.
+**Tech stack:** Eleventy 3.1.8 (static site generator, Node 22) for the build; Caddy 2 for serving; Docker multi-stage image (or `docker-compose.yml`), deployed by any container host behind a reverse proxy.
 
 The running container holds only HTML, CSS, icons and Caddy. There's no Node at run time.
 
@@ -76,8 +76,8 @@ The `Caddyfile` is the whole server:
   1. `node:22-alpine` runs `npm ci` and `eleventy`.
   2. `caddy:2-alpine` gets the `Caddyfile` and `_site/`.
 
-  A `HEALTHCHECK` runs `wget /health` every 30 s, and Docker Swarm restarts the container after 3 failures. `.dockerignore` leaves out `node_modules`, the build output, tests and docs.
-- **Deploy:** a Dokploy Application builds the `Dockerfile` on every push to `main` (Auto Deploy), and Traefik routes `static.prabhas.io` to port 80. `main` only changes through pull requests that pass `ci / required`. A companion service reports each deploy to GitHub's Deployments and creates the uptime monitor from the app's `health: /health` description line.
+  A `HEALTHCHECK` runs `wget /health` every 30 s, and Docker marks the container unhealthy after 3 failures. `.dockerignore` leaves out `node_modules`, the build output, tests and docs.
+- **Deploy:** the host builds the `Dockerfile` (or runs `docker-compose.yml`, which publishes port 80 as 8080) on every push to `main`, and a reverse proxy routes `static.prabhas.io` to it with TLS. `main` only changes through pull requests that pass `ci / required`. An uptime monitor watches `/health` for `ok`.
 
 ## Testing and CI
 
