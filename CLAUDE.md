@@ -12,11 +12,11 @@ Markdown pages built by Eleventy and served by Caddy from one container. `README
 | `_includes/base.njk`, `assets/` | Layout and theme |
 | `Caddyfile`, `Dockerfile` | Serving: clean URLs, `.html` → clean redirect, `/health`, 404 page, asset caching |
 | `tests/site.test.mjs` | The filters and a real build of a copy of the site |
-| `tests/image.test.sh` | The built image, started with Docker and checked over HTTP |
+| `tests/image.toml` | What the built image must answer over HTTP |
 
 ## Rules
 
-- **URLs are permanent.** Pages are linked from extension stores and app listings (the privacy policy). Never move or rename a published page; if you must, add a redirect to the `Caddyfile` and a check to `tests/image.test.sh`.
+- **URLs are permanent.** Pages are linked from extension stores and app listings (the privacy policy). Never move or rename a published page; if you must, add a redirect to the `Caddyfile` and a check to `tests/image.toml`.
 - **Only pages are published.** A Markdown file that is about the repository (`README.md`, `CLAUDE.md`, `ARCHITECTURE.md`, `docs/**`) goes in `eleventy.config.js`'s ignore list. `tests/site.test.mjs` fails if one is published.
 - `markdownTemplateEngine: false`: pages are plain Markdown. A `{{` in a policy must never be evaluated.
 - `/health` is what Docker's `HEALTHCHECK` and the uptime monitor call: keep it `200 ok`, uncached.

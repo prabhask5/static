@@ -84,11 +84,11 @@ The `Caddyfile` is the whole server:
 | Test | Proves |
 |---|---|
 | `tests/site.test.mjs` (`node:test`, 9 tests) | `cleanUrl`; the table of contents' order, nesting, natural sort, exclusions and escaping; and a **real build of a copy of the site** with extra pages added: pages at their paths, titles from headings and front matter, the description, new pages listed on `/`, the theme copied, and **repository documents never published** |
-| `tests/image.test.sh` | the real image, started with Docker and checked over HTTP: health `ok` and uncached, the home page, a clean URL, the `.html` → clean 301 and its `Location`, the 404 page, asset caching, `CLAUDE.md` not served, and the image's `HEALTHCHECK` |
+| `tests/image.toml` | the real image, started with Docker and checked over HTTP: health `ok` and uncached, the home page, a clean URL, the `.html` → clean 301 and its `Location`, the 404 page, asset caching, `CLAUDE.md` not served, and the image's `HEALTHCHECK` |
 
-CI is the shared pipeline from [prabhask5/standards](https://github.com/prabhask5/standards) (`tests/ci.toml`), with stages `site` (build and tests) and `image`. The pre-push hook runs a syntax check and a build.
+CI is [prabhask5/standards](https://github.com/prabhask5/standards), which finds these tests by itself: the filters and the build, and the image, built and asked what `tests/image.toml` says.
 
 ## Limits and future work
 
 - Pages are Markdown only; anything interactive would be a different project.
-- URLs are permanent: moving a page needs a redirect in the `Caddyfile` and a check in `tests/image.test.sh`.
+- URLs are permanent: moving a page needs a redirect in the `Caddyfile` and a check in `tests/image.toml`.
