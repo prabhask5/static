@@ -1,0 +1,41 @@
+# What the built image must answer, checked by standards (`standards run image`, needs Docker).
+health = "/health"
+
+[config]
+healthcheck = "/health"
+
+[[check]]
+name = "health answers ok and is never cached"
+path = "/health"
+body = "ok"
+headers = { Cache-Control = "no-store" }
+
+[[check]]
+name = "the home page"
+path = "/"
+
+[[check]]
+name = "a page at its clean path"
+path = "/policy/stellar-focus"
+
+[[check]]
+name = ".html redirects to the clean path for good"
+path = "/policy/stellar-focus.html"
+status = 301
+headers = { Location = "/policy/stellar-focus" }
+
+[[check]]
+name = "a missing page is the site's own 404"
+path = "/no/such/page"
+status = 404
+says = "<html"
+
+[[check]]
+name = "assets are cached for an hour"
+path = "/assets/style.css"
+headers = { Cache-Control = "public, max-age=3600" }
+
+[[check]]
+name = "the repository's own documents are not served"
+path = "/CLAUDE"
+status = 404

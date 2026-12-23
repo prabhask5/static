@@ -35,13 +35,11 @@ docker build -t static . && docker run --rm -p 8080:80 static   # http://localho
 
 ```bash
 npm test               # tests/*.test.mjs: the filters, and a real build of a copy of the site
-npm run test:image     # tests/image.test.sh: builds and starts the image, checks Caddy over HTTP (needs Docker)
+standards run image    # builds and starts the image, asks it what tests/image.toml says (needs Docker)
 ```
 
-Every test lives in `tests/`, and `tests/ci.toml` says which CI stage runs it. A new test file must match a stage's `covers`, or CI fails.
-
-Before every push, `.githooks/pre-push` runs the quick checks from `tests/ci.toml` (`[quick]`): a syntax check and a build. To skip it once, use `git push --no-verify`.
+Every test lives in `tests/` and is found and run by itself; nothing lists it. With [`standards`](https://github.com/prabhask5/standards#on-your-computer) installed, `standards suites` shows what is run, and `standards check` runs the format, the lint and the tests your change can affect, as the pre-push hook does before every push (skip it once with `git push --no-verify`).
 
 ## CI and deploys
 
-Pull requests run the shared pipeline from [prabhask5/standards](https://github.com/prabhask5/standards): `site` (build and tests) and `image` (the container over HTTP). `ci / required` must pass before merging. A merge to `main` is deployed by the host rebuilding the image.
+Pull requests are tested by [prabhask5/standards](https://github.com/prabhask5/standards), which finds this repository's tests: the build and its tests, and the image over HTTP. `ci / required` must pass before merging. A merge to `main` is deployed by the host rebuilding the image.
