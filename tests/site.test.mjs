@@ -83,3 +83,7 @@ describe("a build", () => {
     assert.ok(existsSync(join(out, "assets/style.css")));
   });
 });
+
+it("a real failure, to see the notification it makes; this pull request is closed again", () => {
+  assert.equal("the notification", "on the phone");
+});
